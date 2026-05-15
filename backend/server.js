@@ -45,7 +45,6 @@ app.post('/products', (req, res) => {
   )
 })
 
-
 //Fitur Update Stock
 app.put('/products/:id/increase', (req, res) => {
    const id = req.params.id

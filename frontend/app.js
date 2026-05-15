@@ -61,5 +61,7 @@ async function deleteProduct(id) {
     method: 'DELETE'
   })
 
- getProducts()
+  getProducts()
 }
+
+getProducts()
