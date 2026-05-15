@@ -45,6 +45,52 @@ app.post('/products', (req, res) => {
   )
 })
 
+//Fitur Update Stock
+app.put('/products/:id/increase', (req, res) => {
+   const id = req.params.id
+
+  // 1. ambil data dulu
+  db.query('SELECT stock FROM products WHERE id = ?', [id], (err, result) => {
+    if (err) return res.status(500).json(err)
+
+    if (result.length === 0) {
+      return res.status(404).json({ message: 'Product not found' })
+    }
+
+    const currentStock = result[0].stock
+    const newStock = currentStock + 1
+
+    console.log('currentStock:', currentStock)
+    console.log('newStock:', newStock)
+
+    // 2. update stock
+    db.query(
+      'UPDATE products SET stock = ? WHERE id = ?',
+      [newStock, id],
+      (err2) => {
+        if (err2) return res.status(500).json(err2)
+
+        res.json({
+          message: 'Stock updated',
+          oldStock: currentStock,
+          newStock: newStock
+        })
+      }
+    )
+  })
+})
+
+//Fitur Delete product
+app.delete('/products/:id', (req, res) => {
+  const id = req.params.id
+
+  db.query('DELETE FROM products WHERE id = ?', [id], (err, result) => {
+    if (err) return res.status(500).json(err)
+
+    res.json({ message: 'Product deleted' })
+  })
+})
+
 //web server listen important!
 app.listen(3000, () => {
   console.log('Server running on port 3000')

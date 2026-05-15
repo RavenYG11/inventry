@@ -10,6 +10,8 @@ async function getProducts() {
         <td>${item.id}</td>
         <td>${item.name}</td>
         <td>${item.stock}</td>
+        <td><button onclick="increaseStock(${item.id})">+1 Stock</button></td>
+        <td><button onclick="deleteProduct(${item.id})">Delete</button></td>
       </tr>
     `).join('')
 
@@ -39,6 +41,27 @@ async function addProduct() {
   } catch (err) {
     console.log('POST ERROR:', err)
   }
+}
+
+async function increaseStock(id) {
+  try {
+    await fetch(`http://localhost:3000/products/${id}/increase`, {
+      method: 'PUT'
+    })
+
+    getProducts()
+
+  } catch (err) {
+    console.log('UPDATE ERROR:', err)
+  }
+}
+
+async function deleteProduct(id) {
+  await fetch(`http://localhost:3000/products/${id}`, {
+    method: 'DELETE'
+  })
+
+  getProducts()
 }
 
 getProducts()
