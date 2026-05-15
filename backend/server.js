@@ -45,6 +45,17 @@ app.post('/products', (req, res) => {
   )
 })
 
+//Fitur Delete product
+app.delete('/products/:id', (req, res) => {
+  const id = req.params.id
+
+  db.query('DELETE FROM products WHERE id = ?', [id], (err, result) => {
+    if (err) return res.status(500).json(err)
+
+    res.json({ message: 'Product deleted' })
+  })
+})
+
 //web server listen important!
 app.listen(3000, () => {
   console.log('Server running on port 3000')
