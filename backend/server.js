@@ -130,6 +130,27 @@ app.put('/products/:id/decrease', (req, res) => {
   })
 })
 
+//Fitur Edit produk
+app.put('/products/:id', (req, res) => {
+  const id = req.params.id
+  const { name, stock } = req.body
+
+  db.query(
+    'UPDATE products SET name = ?, stock = ? WHERE id = ?',
+    [name, stock, id],
+    (err, result) => {
+      if (err) return res.status(500).json(err)
+
+      res.json({
+        message: 'Product updated',
+        id,
+        name,
+        stock
+      })
+    }
+  )
+})
+
 //web server listen important!
 app.listen(3000, () => {
   console.log('Server running on port 3000')
