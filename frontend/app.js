@@ -13,8 +13,31 @@ async function getProducts() {
       </tr>
     `).join('')
 
-  } catch (error) {
-    console.log('Error:', error)
+  } catch (err) {
+    console.log('GET ERROR:', err)
+  }
+}
+
+async function addProduct() {
+  const name = document.getElementById('name').value
+  const stock = document.getElementById('stock').value
+
+  try {
+    await fetch('http://localhost:3000/products', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        stock
+      })
+    })
+
+    getProducts()
+
+  } catch (err) {
+    console.log('POST ERROR:', err)
   }
 }
 

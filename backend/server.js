@@ -1,9 +1,11 @@
 const express = require('express')
 const db = require('./db')
+const cors = require('cors')
 
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 // test route
 app.get('/', (req, res) => {
@@ -22,6 +24,8 @@ app.get('/products', (req, res) => {
 
 //POST all products
 app.post('/products', (req, res) => {
+  console.log('BODY MASUK:', req.body)
+
   const { name, stock } = req.body
 
   db.query(
@@ -29,8 +33,10 @@ app.post('/products', (req, res) => {
     [name, stock],
     (err, result) => {
       if (err) {
+        console.log('DB ERROR:', err)
         return res.status(500).json(err)
       }
+
       res.json({
         message: 'Product added',
         id: result.insertId
