@@ -13,6 +13,7 @@ async function getProducts() {
         <td>
             <button onclick="increaseStock(${item.id})">+1</button>
             <button onclick="decreaseStock(${item.id})">-1</button>
+            <button onclick="updateProduct(${item.id})">Edit</button>
         </td>
         <td><button onclick="deleteProduct(${item.id})">Delete</button></td>
       </tr>
@@ -78,6 +79,29 @@ async function deleteProduct(id) {
   })
 
   getProducts()
+}
+
+async function updateProduct(id) {
+  const name = prompt("Nama baru:")
+  const stock = prompt("Stock baru:")
+
+  try {
+    await fetch(`http://localhost:3000/products/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        stock
+      })
+    })
+
+    getProducts()
+
+  } catch (err) {
+    console.log('UPDATE ERROR:', err)
+  }
 }
 
 getProducts()
