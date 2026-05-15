@@ -91,6 +91,45 @@ app.delete('/products/:id', (req, res) => {
   })
 })
 
+//Fitur Decrease stock
+app.put('/products/:id/decrease', (req, res) => {
+  const id = req.params.id
+
+  db.query('SELECT stock FROM products WHERE id = ?', [id], (err, result) => {
+    if (err) return res.status(500).json(err)
+
+    if (result.length === 0) {
+      return res.status(404).json({ message: 'Product not found' })
+    }
+
+    const currentStock = result[0].stock
+
+    // biar gak minus
+    if (currentStock <= 0) {
+      return res.status(400).json({ message: 'Stock already 0' })
+    }
+
+    const newStock = currentStock - 1
+
+    console.log('currentStock:', currentStock)
+    console.log('newStock:', newStock)
+
+    db.query(
+      'UPDATE products SET stock = ? WHERE id = ?',
+      [newStock, id],
+      (err2) => {
+        if (err2) return res.status(500).json(err2)
+
+        res.json({
+          message: 'Stock decreased',
+          oldStock: currentStock,
+          newStock: newStock
+        })
+      }
+    )
+  })
+})
+
 //web server listen important!
 app.listen(3000, () => {
   console.log('Server running on port 3000')
