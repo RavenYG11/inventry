@@ -2,30 +2,34 @@
 <html>
 <head>
   <title>Inventry</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>Inventory App</h1>
+  <div class="container">
+    <h1>Inventory App</h1>
 
-  <h2>Tambah Produk</h2>
+    <h2>Tambah Produk</h2>
 
-    <input type="text" id="name" placeholder="Nama barang">
-    <input type="number" id="stock" placeholder="Stock">
-    <button onclick="addProduct()">Tambah</button>
+    <div class="form-row">
+      <input type="text" id="name" placeholder="Nama barang">
+      <input type="number" id="stock" placeholder="Stock">
+      <button class="btn-add" onclick="addProduct()">Tambah</button>
+    </div>
 
-    <hr>
-  
-  <table border="1">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nama Barang</th>
-        <th>Stock</th>
-      </tr>
-    </thead>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nama Barang</th>
+          <th>Stock</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
 
-    <tbody id="table-body"></tbody>
-  </table>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
 
   <script src="app.js"></script>
 

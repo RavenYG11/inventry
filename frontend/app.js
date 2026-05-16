@@ -11,11 +11,11 @@ async function getProducts() {
         <td>${item.name}</td>
         <td>${item.stock}</td>
         <td>
-            <button onclick="increaseStock(${item.id})">+1</button>
-            <button onclick="decreaseStock(${item.id})">-1</button>
-            <button onclick="updateProduct(${item.id})">Edit</button>
+            <button class="btn-plus" onclick="increaseStock(${item.id})">+1</button>
+            <button class="btn-minus" onclick="decreaseStock(${item.id})">-1</button>
+            <button class="btn-edit" onclick="updateProduct(${item.id})">Edit</button>
         </td>
-        <td><button onclick="deleteProduct(${item.id})">Delete</button></td>
+        <td><button class="btn-delete" onclick="deleteProduct(${item.id})">Delete</button></td>
       </tr>
     `).join('')
 
