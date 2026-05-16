@@ -13,7 +13,9 @@ async function getProducts() {
         <td>
             <button class="btn-plus" onclick="increaseStock(${item.id})">+1</button>
             <button class="btn-minus" onclick="decreaseStock(${item.id})">-1</button>
-            <button class="btn-edit" onclick="updateProduct(${item.id})">Edit</button>
+            <button class="btn-edit" onclick='openEditModal(${item.id}, ${JSON.stringify(item.name)}, ${item.stock})'>
+            Edit
+            </button>
         </td>
         <td><button class="btn-delete" onclick="deleteProduct(${item.id})">Delete</button></td>
       </tr>
@@ -81,9 +83,27 @@ async function deleteProduct(id) {
   getProducts()
 }
 
-async function updateProduct(id) {
-  const name = prompt("Nama baru:")
-  const stock = prompt("Stock baru:")
+function openEditModal(id, name, stock) {
+  document.getElementById('edit-id').value = id
+  document.getElementById('edit-name').value = name
+  document.getElementById('edit-stock').value = stock
+
+  document.getElementById('edit-modal').classList.remove('hidden')
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').classList.add('hidden')
+}
+
+async function saveEditProduct() {
+  const id = document.getElementById('edit-id').value
+  const name = document.getElementById('edit-name').value
+  const stock = document.getElementById('edit-stock').value
+
+  if (!name || stock === '') {
+    alert('Nama dan stock wajib diisi')
+    return
+  }
 
   try {
     await fetch(`http://localhost:3000/products/${id}`, {
@@ -93,14 +113,15 @@ async function updateProduct(id) {
       },
       body: JSON.stringify({
         name,
-        stock
+        stock: Number(stock)
       })
     })
 
+    closeEditModal()
     getProducts()
 
   } catch (err) {
-    console.log('UPDATE ERROR:', err)
+    console.log('EDIT ERROR:', err)
   }
 }
 
